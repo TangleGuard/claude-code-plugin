@@ -21,7 +21,7 @@ commands take `-l <language>` and optionally `-p <path>`.
 ### 1. Find the tangle
 
 ```bash
-tangleguard -q -l <language> check-circles --evidence
+tangleguard -l <language> check-circles --evidence
 ```
 
 Simple cycles (2 modules) list the edges directly. Tangles (3+ mutually
@@ -65,7 +65,7 @@ Apply the cut. Before writing any **new** import the refactor introduces,
 preflight it so the fix doesn't create the next violation:
 
 ```bash
-tangleguard -q -l <language> check-import --from <source> --to <target>
+tangleguard -l <language> check-import --from <source> --to <target>
 ```
 
 `DENIED` means pick a different target — typically one layer lower.
@@ -73,8 +73,8 @@ tangleguard -q -l <language> check-import --from <source> --to <target>
 ### 4. Verify
 
 ```bash
-tangleguard -q -l <language> check-circles   # the cycle is gone
-tangleguard -q -l <language> validate        # and nothing new broke
+tangleguard -l <language> check-circles   # the cycle is gone
+tangleguard -l <language> validate        # and nothing new broke
 ```
 
 Both clean → done. Report what was cut, where the code moved, and why that

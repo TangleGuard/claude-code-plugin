@@ -30,7 +30,7 @@ the current directory). Supported languages include `rust`, `go`,
 Run from the repository root; add `-p` only when the user names a subfolder:
 
 ```bash
-tangleguard -q -l <language> [-p <path>] changes
+tangleguard -l <language> [-p <path>] changes
 ```
 
 It prints a compact markdown summary of the working tree against HEAD
@@ -49,7 +49,7 @@ through untouched.
 ## When the user wants a visual look
 
 ```bash
-tangleguard -q -l <language> [-p <path>] changes --html
+tangleguard -l <language> [-p <path>] changes --html
 ```
 
 Prints the same summary and writes one self-contained HTML page — the graph
@@ -68,7 +68,7 @@ To show everything the current branch changes — all its commits plus the
 uncommitted work — compare it with the branch it will be merged into:
 
 ```bash
-tangleguard -q -l <language> [-p <path>] changes --base main
+tangleguard -l <language> [-p <path>] changes --base main
 ```
 
 The comparison starts at the commit where the branch forked from the base

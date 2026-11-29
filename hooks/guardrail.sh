@@ -19,7 +19,7 @@ printf '%s' "$fp" > "$state"
 
 # TANGLEGUARD_SOURCE tells the CLI's usage event this run came from the hook,
 # not from an agent following the validate skill.
-findings=$(TANGLEGUARD_SOURCE=hook tangleguard -q validate --since HEAD 2>/dev/null)
+findings=$(TANGLEGUARD_SOURCE=hook tangleguard validate --since HEAD 2>/dev/null)
 status=$?
 # 1 + output = new issues. Anything else (clean, scan error, a CLI too old for
 # --since, which argh also rejects with 1 but no stdout) stays quiet.

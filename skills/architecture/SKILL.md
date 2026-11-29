@@ -42,7 +42,7 @@ a command's options).
 ## Get the big picture
 
 ```bash
-tangleguard -q -l <language> [-p <path>] architecture
+tangleguard -l <language> [-p <path>] architecture
 ```
 
 Prints a compact summary: the layers, the allowed dependency rules, the
@@ -54,7 +54,7 @@ their dependencies too.
 ## Focus on one area (views)
 
 ```bash
-tangleguard -q -l <language> [-p <path>] architecture --view "<name>"
+tangleguard -l <language> [-p <path>] architecture --view "<name>"
 ```
 
 The summary ends with a **Views** list. A view is a named slice of the
@@ -115,7 +115,7 @@ The TangleGuard UI lists the saved view too.
 ## Get one block's full context (before touching it)
 
 ```bash
-tangleguard -q -l <language> [-p <path>] context --node <node>
+tangleguard -l <language> [-p <path>] context --node <node>
 ```
 
 The briefing to read before changing a specific block, in one call: its
@@ -131,7 +131,7 @@ codebase — it is smaller and more precise.
 ## Explain a dependency (evidence behind an arrow)
 
 ```bash
-tangleguard -q -l <language> [-p <path>] explain-dependency --from <source> --to <target>
+tangleguard -l <language> [-p <path>] explain-dependency --from <source> --to <target>
 ```
 
 The architecture summary shows _that_ a dependency exists; this shows _why_:
@@ -149,7 +149,7 @@ statements in one call (see the untangle skill).
 ## When the user wants to see it
 
 ```bash
-tangleguard -q -l <language> [-p <path>] scan --html
+tangleguard -l <language> [-p <path>] scan --html
 ```
 
 Writes the whole dependency graph as one self-contained, interactive HTML

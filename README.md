@@ -28,7 +28,7 @@ For any agent (and for humans), the guardrail check works as a git pre-commit ho
 
 ```sh
 #!/bin/sh
-exec tangleguard -q validate --since HEAD
+exec tangleguard validate --since HEAD
 ```
 
 The skills follow the [Agent Skills](https://agentskills.io) format — point your agent's skill loader at the [`skills/`](skills/) directory (`architecture`, `validate`, `changes`, `untangle`, `assign-layers`), or copy it into your project's skills folder (e.g. `.claude/skills/`, `.codex/skills/`).

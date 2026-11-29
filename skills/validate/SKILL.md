@@ -32,7 +32,7 @@ The default preflight is **`check-import`** — one combined verdict covering
 both the dependency rules and circular dependencies:
 
 ```bash
-tangleguard -q -l <language> [-p <path>] check-import --from <source> --to <target>
+tangleguard -l <language> [-p <path>] check-import --from <source> --to <target>
 ```
 
 The first line is `ALLOWED` or `DENIED`; a denial names the violated rule
@@ -73,7 +73,7 @@ If checks report that no layers or rules exist, don't write `tangleguard.json`
 by hand — infer a starting point from the actual dependency graph:
 
 ```bash
-tangleguard -q -l <language> [-p <path>] suggest-layers [--format json]
+tangleguard -l <language> [-p <path>] suggest-layers [--format json]
 ```
 
 Deterministic (no AI): entry points (packages nothing depends on) form the top
@@ -94,10 +94,10 @@ runs `validate --since HEAD` when you finish and hands you anything it finds,
 so don't run it yourself as well.
 
 ```bash
-tangleguard -q -l <language> [-p <path>] validate         # rule violations + cycles
-tangleguard -q -l <language> [-p <path>] validate-rules   # rule violations only
-tangleguard -q -l <language> [-p <path>] check-circles    # circular dependencies only
-tangleguard -q -l <language> [-p <path>] validate --since HEAD  # only what your change added
+tangleguard -l <language> [-p <path>] validate         # rule violations + cycles
+tangleguard -l <language> [-p <path>] validate-rules   # rule violations only
+tangleguard -l <language> [-p <path>] check-circles    # circular dependencies only
+tangleguard -l <language> [-p <path>] validate --since HEAD  # only what your change added
 ```
 
 In a codebase with existing violations, `validate --since HEAD` is the useful

@@ -58,7 +58,7 @@ names as the desktop app's templates) — or with layers the user describes.
 ### 2. List the components
 
 ```bash
-tangleguard -q -l <language> [-p <path>] architecture
+tangleguard -l <language> [-p <path>] architecture
 ```
 
 Packages with `layer: null` (JSON) or no layer (markdown) need assignment.
@@ -72,7 +72,7 @@ Names and paths first; that settles most components. When a name is opaque,
 gather evidence before guessing:
 
 ```bash
-tangleguard -q -l <language> context --node <component>
+tangleguard -l <language> context --node <component>
 ```
 
 and read a few of its files. A component whose role is genuinely unclear
@@ -98,7 +98,7 @@ tangleguard [-p <path>] write-config --config '<full merged JSON>'
 ### 6. Produce the migration backlog
 
 ```bash
-tangleguard -q -l <language> [-p <path>] validate
+tangleguard -l <language> [-p <path>] validate
 ```
 
 Report the violations grouped by edge, framed as the gap between the code
