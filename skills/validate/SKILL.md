@@ -1,13 +1,13 @@
 ---
 name: validate
 description: >-
-  Architecture guardrail: preflight a change BEFORE making it — whether an
-  import/dependency is allowed by the rules, whether it would create a
-  circular dependency, where a piece of code belongs — and validate the
-  workspace for rule violations and cycles once the task is done. Use BEFORE
-  adding a dependency between modules, moving code between layers, or any
-  structural change, and ONCE when the whole task is finished (not after every
-  edit) to confirm the architecture is still clean.
+  Check an import before you write it: one TangleGuard command says whether a
+  new import between two files is allowed by the project's dependency rules
+  and whether it would create a circular dependency. Use whenever you are
+  about to add an import from another module, package or directory, create a
+  new file and must decide where it belongs, or move code between modules.
+  Also validates the whole workspace for rule violations and cycles, ONCE
+  when the task is finished (not after every edit).
 ---
 
 # Validate: Check Before You Change It
@@ -19,10 +19,9 @@ the codebase, and **validate** once the task is done to confirm nothing broke.
 
 The binary is `tangleguard`. If it is not on the PATH, ask the user to
 install it (see https://tangleguard.com/docs/apps/cli#installation).
-Commands need the language (`-l`) and
-optionally a path (`-p`, defaults to the current directory); the config-only
-checks (`placement`, `check-dependency`) read `tangleguard.json` without
-scanning and need no `-l`. Supported languages include `rust`, `go`,
+Run the commands from the repository root. The language is detected
+automatically (`-l <language>` forces one, `-p <path>` analyzes another
+directory). Supported languages include `rust`, `go`,
 `typescript` / `javascript`, `python`, `kotlin`, `java`, `csharp`, `php`, and
 `dart`.
 
@@ -32,7 +31,7 @@ The default preflight is **`check-import`** — one combined verdict covering
 both the dependency rules and circular dependencies:
 
 ```bash
-tangleguard -l <language> [-p <path>] check-import --from <source> --to <target>
+tangleguard check-import --from <source> --to <target>
 ```
 
 The first line is `ALLOWED` or `DENIED`; a denial names the violated rule
@@ -45,14 +44,14 @@ Single-signal variants when you only need one answer. A `<node>` is a
 workspace path like `apps::web` or a layer name like `Apps`:
 
 ```bash
-# Where does a node belong, and what may it wire to? (config-only, no -l)
-tangleguard [-p <path>] placement --node <node>
+# Where does a node belong, and what may it wire to? (config-only, no scan)
+tangleguard placement --node <node>
 
-# Is a dependency edge allowed by the rules? (config-only, no -l)
-tangleguard [-p <path>] check-dependency --from <node> --to <node>
+# Is a dependency edge allowed by the rules? (config-only, no scan)
+tangleguard check-dependency --from <node> --to <node>
 
-# Would adding a dependency create a circular dependency? (scans, needs -l)
-tangleguard -l <language> [-p <path>] would-create-cycle --from <node> --to <node>
+# Would adding a dependency create a circular dependency? (scans)
+tangleguard would-create-cycle --from <node> --to <node>
 ```
 
 - **`placement`** lists the node's layer plus every layer/path it may depend
@@ -73,7 +72,7 @@ If checks report that no layers or rules exist, don't write `tangleguard.json`
 by hand — infer a starting point from the actual dependency graph:
 
 ```bash
-tangleguard -l <language> [-p <path>] suggest-layers [--format json]
+tangleguard suggest-layers [--format json]
 ```
 
 Deterministic (no AI): entry points (packages nothing depends on) form the top
@@ -94,10 +93,10 @@ runs `validate --since HEAD` when you finish and hands you anything it finds,
 so don't run it yourself as well.
 
 ```bash
-tangleguard -l <language> [-p <path>] validate         # rule violations + cycles
-tangleguard -l <language> [-p <path>] validate-rules   # rule violations only
-tangleguard -l <language> [-p <path>] check-circles    # circular dependencies only
-tangleguard -l <language> [-p <path>] validate --since HEAD  # only what your change added
+tangleguard validate         # rule violations + cycles
+tangleguard -l <language> validate-rules   # rule violations only (needs -l)
+tangleguard check-circles    # circular dependencies only
+tangleguard validate --since HEAD  # only what your change added
 ```
 
 In a codebase with existing violations, `validate --since HEAD` is the useful

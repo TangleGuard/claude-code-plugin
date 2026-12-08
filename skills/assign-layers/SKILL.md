@@ -15,7 +15,9 @@ description: >-
 
 Requires `tangleguard` on the PATH. If it is not, ask the user to install it
 (see https://tangleguard.com/docs/apps/cli#installation).
-Commands take `-l <language>` and optionally `-p <path>`.
+Run the commands from the repository root. The language is detected
+automatically (`-l <language>` forces one, `-p <path>` analyzes another
+directory).
 
 ## The core principle: assign by role, not by fit
 
@@ -36,7 +38,7 @@ decision for the user.
 ### 1. Establish the target layers
 
 ```bash
-tangleguard [-p <path>] read-config
+tangleguard read-config
 ```
 
 If the config already declares layers (e.g. the user applied a template in
@@ -58,7 +60,7 @@ names as the desktop app's templates) — or with layers the user describes.
 ### 2. List the components
 
 ```bash
-tangleguard -l <language> [-p <path>] architecture
+tangleguard architecture
 ```
 
 Packages with `layer: null` (JSON) or no layer (markdown) need assignment.
@@ -72,7 +74,7 @@ Names and paths first; that settles most components. When a name is opaque,
 gather evidence before guessing:
 
 ```bash
-tangleguard -l <language> context --node <component>
+tangleguard context --node <component>
 ```
 
 and read a few of its files. A component whose role is genuinely unclear
@@ -92,13 +94,13 @@ Merge the assignments into the config — take the exact JSON from
 and write it back:
 
 ```bash
-tangleguard [-p <path>] write-config --config '<full merged JSON>'
+tangleguard write-config --config '<full merged JSON>'
 ```
 
 ### 6. Produce the migration backlog
 
 ```bash
-tangleguard -l <language> [-p <path>] validate
+tangleguard validate
 ```
 
 Report the violations grouped by edge, framed as the gap between the code

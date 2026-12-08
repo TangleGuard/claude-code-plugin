@@ -13,15 +13,16 @@ description: >-
 # Untangle: Break a Cycle with Evidence, Not Guesswork
 
 Requires `tangleguard` on the PATH. If it is not, ask the user to install it
-(see https://tangleguard.com/docs/apps/cli#installation). All
-commands take `-l <language>` and optionally `-p <path>`.
+(see https://tangleguard.com/docs/apps/cli#installation). Run the
+commands from the repository root. The language is detected automatically
+(`-l <language>` forces one, `-p <path>` analyzes another directory).
 
 ## Workflow
 
 ### 1. Find the tangle
 
 ```bash
-tangleguard -l <language> check-circles --evidence
+tangleguard check-circles --evidence
 ```
 
 Simple cycles (2 modules) list the edges directly. Tangles (3+ mutually
@@ -65,7 +66,7 @@ Apply the cut. Before writing any **new** import the refactor introduces,
 preflight it so the fix doesn't create the next violation:
 
 ```bash
-tangleguard -l <language> check-import --from <source> --to <target>
+tangleguard check-import --from <source> --to <target>
 ```
 
 `DENIED` means pick a different target — typically one layer lower.
@@ -73,8 +74,8 @@ tangleguard -l <language> check-import --from <source> --to <target>
 ### 4. Verify
 
 ```bash
-tangleguard -l <language> check-circles   # the cycle is gone
-tangleguard -l <language> validate        # and nothing new broke
+tangleguard check-circles   # the cycle is gone
+tangleguard validate        # and nothing new broke
 ```
 
 Both clean → done. Report what was cut, where the code moved, and why that

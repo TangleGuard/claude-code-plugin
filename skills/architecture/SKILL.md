@@ -1,18 +1,17 @@
 ---
 name: architecture
 description: >-
-  Inspect a codebase's real architecture — layers, packages, lines of code,
-  the package dependency graph, a saved view focused on one area (or save a
-  new one), one
-  block's full context (its layer, rules,
-  actual edges, and blast radius), and the evidence behind any dependency
-  (the exact imports, file:line) — by querying the TangleGuard CLI instead of
-  reading files and guessing. Use when orienting in an unfamiliar codebase,
-  when asked how the code is organized or what depends on what, and before
-  any architectural or design discussion. Also when the user wants to see
-  the architecture themselves ("show me the graph", "visualize the
-  dependencies", "can I look at the structure"): write them the interactive
-  HTML page.
+  Answer structural questions about a codebase with the TangleGuard CLI
+  instead of grepping and reading files: what depends on a file or module and
+  what could break if it changes (blast radius), what it depends on itself,
+  why a dependency exists (the exact imports, file:line), and how the whole
+  codebase is organized (packages, layers, dependency graph). Use before
+  editing a file or module you have not worked in yet, when asked "what
+  depends on this", "where is this module used", "what would this change
+  affect" or "how is this code organized", and when orienting in an
+  unfamiliar codebase. Also when the user wants to see the architecture
+  themselves ("show me the graph", "visualize the dependencies"): write them
+  the interactive HTML page.
 ---
 
 # Architecture: Query the Structure, Don't Guess It
@@ -26,8 +25,9 @@ paths.
 The binary is `tangleguard`. If it is not on the PATH, ask the user to
 install it (see https://tangleguard.com/docs/apps/cli#installation) — do
 not fall back to guessing the
-architecture. Commands need the language (`-l`) and optionally a path (`-p`,
-defaults to the current directory). Output is markdown, ready to drop into
+architecture. Run the commands from the repository root. The language is
+detected automatically (`-l <language>` forces one, `-p <path>` analyzes
+another directory). Output is markdown, ready to drop into
 your reasoning; add `--format json` to parse it programmatically. Supported
 languages include `rust`, `go`, `typescript` / `javascript`, `python`,
 `kotlin`, `java`, `csharp`, `php`, and `dart`.
@@ -39,10 +39,27 @@ conclude that TangleGuard can't answer something, or tell the user a feature
 is missing, run `tangleguard --help` once (`tangleguard <command> --help` for
 a command's options).
 
+## Before editing a file: its context
+
+```bash
+tangleguard context --node <file-or-module>
+```
+
+The briefing to read before changing a specific file or module, in one call:
+its layer, the rules that apply to it (what it may depend on, what may depend
+on it — each with the permitting rule), its actual direct incoming/outgoing
+edges with reference counts, its **blast radius** (every block that
+transitively depends on it — what could break, what to re-test), and whether
+it sits in a cycle. `--node` accepts a source-file path (the file you are
+about to edit) or a `pkg::module` qualified name. This replaces grepping for
+who imports a file. Prefer it over `architecture` when the task concerns one
+file or module rather than the whole codebase — it is smaller and more
+precise.
+
 ## Get the big picture
 
 ```bash
-tangleguard -l <language> [-p <path>] architecture
+tangleguard architecture
 ```
 
 Prints a compact summary: the layers, the allowed dependency rules, the
@@ -54,7 +71,7 @@ their dependencies too.
 ## Focus on one area (views)
 
 ```bash
-tangleguard -l <language> [-p <path>] architecture --view "<name>"
+tangleguard architecture --view "<name>"
 ```
 
 The summary ends with a **Views** list. A view is a named slice of the
@@ -75,11 +92,11 @@ Only when the user asks for one. There is no dedicated command: a view is an
 entry in the config's `views` list, so read the config, add the entry, and
 write it back.
 
-1. `tangleguard [-p <path>] read-config` prints the config as JSON.
+1. `tangleguard read-config` prints the config as JSON.
 2. Add the view next to the layers and rules: the top-level `views`, or
    `workspaces.<name>.views` if the config keeps its rules in workspace
    sections. Leave every other field untouched.
-3. `tangleguard [-p <path>] write-config --config '<full merged JSON>'`
+3. `tangleguard write-config --config '<full merged JSON>'`
 4. Run `architecture --view "<name>"` and check it shows the slice you meant.
 
 ```json
@@ -112,26 +129,10 @@ write it back.
 
 The TangleGuard UI lists the saved view too.
 
-## Get one block's full context (before touching it)
-
-```bash
-tangleguard -l <language> [-p <path>] context --node <node>
-```
-
-The briefing to read before changing a specific block, in one call: its
-layer, the rules that apply to it (what it may depend on, what may depend on
-it — each with the permitting rule), its actual direct incoming/outgoing
-edges with reference counts, its **blast radius** (every block that
-transitively depends on it — what could break, what to re-test), and whether
-it sits in a cycle. `--node` accepts a `pkg::module` qualified name or a
-source-file path (the file you are about to edit). Prefer this over
-`architecture` when the task concerns one block rather than the whole
-codebase — it is smaller and more precise.
-
 ## Explain a dependency (evidence behind an arrow)
 
 ```bash
-tangleguard -l <language> [-p <path>] explain-dependency --from <source> --to <target>
+tangleguard explain-dependency --from <source> --to <target>
 ```
 
 The architecture summary shows _that_ a dependency exists; this shows _why_:
@@ -149,7 +150,7 @@ statements in one call (see the untangle skill).
 ## When the user wants to see it
 
 ```bash
-tangleguard -l <language> [-p <path>] scan --html
+tangleguard scan --html
 ```
 
 Writes the whole dependency graph as one self-contained, interactive HTML

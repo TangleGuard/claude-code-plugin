@@ -20,8 +20,8 @@ itself. Your job is to run it and show the result unchanged.
 
 The binary is `tangleguard`. If it is not on the PATH, ask the user to
 install it (see https://tangleguard.com/docs/apps/cli#installation).
-Commands need the language (`-l`) and optionally a path (`-p`, defaults to
-the current directory). Supported languages include `rust`, `go`,
+The language is detected automatically (`-l <language>` forces one, `-p
+<path>` analyzes another directory). Supported languages include `rust`, `go`,
 `typescript` / `javascript`, `python`, `kotlin`, `java`, `csharp`, `php`, and
 `dart`.
 
@@ -30,7 +30,7 @@ the current directory). Supported languages include `rust`, `go`,
 Run from the repository root; add `-p` only when the user names a subfolder:
 
 ```bash
-tangleguard -l <language> [-p <path>] changes
+tangleguard changes
 ```
 
 It prints a compact markdown summary of the working tree against HEAD
@@ -49,7 +49,7 @@ through untouched.
 ## When the user wants a visual look
 
 ```bash
-tangleguard -l <language> [-p <path>] changes --html
+tangleguard changes --html
 ```
 
 Prints the same summary and writes one self-contained HTML page — the graph
@@ -68,7 +68,7 @@ To show everything the current branch changes — all its commits plus the
 uncommitted work — compare it with the branch it will be merged into:
 
 ```bash
-tangleguard -l <language> [-p <path>] changes --base main
+tangleguard changes --base main
 ```
 
 The comparison starts at the commit where the branch forked from the base
