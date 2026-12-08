@@ -10,5 +10,5 @@ TangleGuard is installed. Query the code's structure with it instead of guessing
 - Before editing a file: tangleguard context --node <file>  (its dependencies, dependents, layer and rules)
 - Before adding an import: tangleguard check-import --from <file> --to <file>  (ALLOWED or DENIED: dependency rules and cycles)
 - For the big picture: tangleguard architecture
-- Everything else it can do (cycles, structural diff of your changes): tangleguard --help
+- Everything else it can do (cycles, structural diff of your changes, diagrams): tangleguard --help
 EOF

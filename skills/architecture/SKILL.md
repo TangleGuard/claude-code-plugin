@@ -10,8 +10,9 @@ description: >-
   depends on this", "where is this module used", "what would this change
   affect" or "how is this code organized", and when orienting in an
   unfamiliar codebase. Also when the user wants to see the architecture
-  themselves ("show me the graph", "visualize the dependencies"): write them
-  the interactive HTML page.
+  themselves ("show me the graph", "visualize the dependencies", "draw a
+  diagram of these modules"): print a mermaid diagram of a few modules or
+  write them the interactive HTML page.
 ---
 
 # Architecture: Query the Structure, Don't Guess It
@@ -55,6 +56,10 @@ about to edit) or a `pkg::module` qualified name. This replaces grepping for
 who imports a file. Prefer it over `architecture` when the task concerns one
 file or module rather than the whole codebase — it is smaller and more
 precise.
+
+Add `--direction incoming` when you only need what depends on it (with the
+blast radius), or `--direction outgoing` for only what it depends on. An
+unknown file or module fails with an error instead of an empty answer.
 
 ## Get the big picture
 
@@ -146,6 +151,23 @@ third-party dependency.
 For a circular dependency, don't explain its edges one by one:
 `check-circles --evidence` lists every edge inside each tangle with its import
 statements in one call (see the untangle skill).
+
+## Draw a diagram of a few blocks
+
+```bash
+tangleguard diagram [<file-or-module> ...] [--depth <n>]
+```
+
+Prints a mermaid diagram of the named blocks and the real dependencies
+between them: boxes are layers, cycles are orange, rule violations red.
+Without blocks it draws every package. `--depth 1` unfolds each block into
+its direct children. It draws at most 15 blocks; the whole graph is the HTML
+page below.
+
+Use it when the user asks for a diagram of part of the code, or when your
+answer explains how a few modules relate and a picture says it faster. Put
+the output in your answer as it is. Do not draw a dependency diagram by hand:
+yours is a guess, this one is computed from the code.
 
 ## When the user wants to see it
 
