@@ -1,6 +1,17 @@
 {
-  "description": "Architecture guardrail: when the agent finishes, report rule violations and cycles its changes introduced since HEAD.",
+  "description": "Architecture guardrail: at session start, point the agent at the TangleGuard commands; when the agent finishes, report rule violations and cycles its changes introduced since HEAD.",
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
