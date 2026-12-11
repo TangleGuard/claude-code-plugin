@@ -87,10 +87,7 @@ user's confirmation — rule changes are a human decision.
 ## Validate (once, when the task is done)
 
 Every validate scans the whole workspace. Run it once, after the last edit of
-the task, not after each edit: the per-edit check is the preflight above. If
-this skill came with the TangleGuard Claude Code plugin, its Stop hook already
-runs `validate --since HEAD` when you finish and hands you anything it finds,
-so don't run it yourself as well.
+the task, not after each edit: the per-edit check is the preflight above.
 
 ```bash
 tangleguard validate         # rule violations + cycles
@@ -116,6 +113,5 @@ walks through breaking it.
 3. About to add or change an import → run `check-import` with the two files;
    on DENIED pick a different design instead of adding the edge.
 4. Make the change. Repeat 1–4 for every change the task needs.
-5. When the whole task is done, run `validate --since HEAD` once (or let the
-   plugin's Stop hook do it) and fix anything it reports at the given
+5. When the whole task is done, run `validate --since HEAD` once and fix anything it reports at the given
    `file:line`.

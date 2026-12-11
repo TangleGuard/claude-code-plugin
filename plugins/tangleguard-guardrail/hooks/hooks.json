@@ -1,5 +1,5 @@
 {
-  "description": "Architecture guardrail: at session start, point the agent at the TangleGuard commands; when the agent finishes, report rule violations and cycles its changes introduced since HEAD.",
+  "description": "Architecture guardrail: at session start, point the agent at the TangleGuard commands and show the user what the guardrail caught so far; when the agent finishes, report rule violations and cycles its changes introduced since HEAD.",
   "hooks": {
     "SessionStart": [
       {

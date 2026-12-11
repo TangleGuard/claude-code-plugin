@@ -1,0 +1,19 @@
+{
+  "name": "tangleguard-guardrail",
+  "version": "1.0.0",
+  "description": "Optional hooks for the TangleGuard plugin: when the agent finishes, the TangleGuard CLI checks its change and hands new rule violations and cycles back to it. Shows how often it caught something.",
+  "author": {
+    "name": "Archwise Solutions UG (haftungsbeschränkt)",
+    "email": "archwise-contact@mailbox.org"
+  },
+  "homepage": "https://tangleguard.com/docs/getting-started/hooks",
+  "repository": "https://github.com/TangleGuard/claude-code-plugin",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "dependencies",
+    "circular-dependencies",
+    "guardrail",
+    "hooks"
+  ]
+}

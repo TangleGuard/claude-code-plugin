@@ -5,8 +5,13 @@
   "plugins": [
     {
       "name": "tangleguard",
-      "source": "./",
-      "description": "Architecture guardrail for coding agents, powered by the TangleGuard CLI."
+      "source": "./plugins/tangleguard",
+      "description": "Skills that let a coding agent query the code's structure with the TangleGuard CLI."
+    },
+    {
+      "name": "tangleguard-guardrail",
+      "source": "./plugins/tangleguard-guardrail",
+      "description": "Optional hooks: check the agent's change when it finishes and hand new rule violations and cycles back to it."
     }
   ]
 }
