@@ -102,7 +102,9 @@ nothing when there are none.
 
 Violations come back with `file:line` evidence — open those locations and fix
 the code. Never edit `tangleguard.json` to make `validate` pass; rule changes
-are a human decision. If `check-circles` reports a tangle, the untangle skill
+are a human decision. (Adding a dependency without an import that you found,
+such as an HTTP call or a queue topic, to its `dependencies` list is fine: see
+the architecture skill.) If `check-circles` reports a tangle, the untangle skill
 walks through breaking it.
 
 ## A Typical Flow

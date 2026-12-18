@@ -134,6 +134,40 @@ write it back.
 
 The TangleGuard UI lists the saved view too.
 
+## Declare a dependency without an import
+
+The scanners only see imports. When you find a dependency that has none,
+record it in the config's `dependencies` list: an HTTP or gRPC call to
+another service, a message queue or event bus, a handler looked up by name.
+The two ends can be services in a monorepo or modules inside one
+application. From then on the graph, cycles, rules, `context` and
+`architecture` treat it like an import, for you and the user.
+
+```bash
+tangleguard declare-dependency \
+  --from orders-service/src/billing_client.rs --to billing-service::api \
+  --via http --description "POST /invoices when an order completes"
+```
+
+Via the MCP server: the `declare_dependency` tool, same parameters.
+
+- `--from` is the module that depends (the one making the call, publishing
+  the event), `--to` the module it depends on: a file path relative to the
+  workspace root or a `pkg::module` name. A bare package
+  stands for its root module (`lib`, `main` or a self-named one).
+- Both ends are checked against the scan before anything is written; a name
+  that matches no block is refused with the reason. Declaring the same edge
+  twice writes nothing. Only `dependencies` changes, never layers or rules.
+- `--via` (http, grpc, kafka, events, …) and `--description` are optional; the
+  evidence for the edge points at the config file and shows both.
+- Both ends must be in the same language. Declarations between languages
+  (a JavaScript frontend calling a Go backend) are not supported yet.
+- Run `validate` afterwards: it shows whether the edge breaks a rule or closes
+  a cycle, and lists entries that no longer match a block (a renamed module)
+  under "Declared dependencies not added". Fix those in the config by hand.
+- Declare only what you found in the code (the client call, the topic
+  name, the event). These entries are facts; layers and rules stay the user's decision.
+
 ## Explain a dependency (evidence behind an arrow)
 
 ```bash
