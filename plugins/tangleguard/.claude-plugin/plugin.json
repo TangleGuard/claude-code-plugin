@@ -1,6 +1,6 @@
 {
   "name": "tangleguard",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "Structure context for coding agents: skills to inspect layers, packages and the dependency graph, and to preflight every import against dependency rules and cycles via the TangleGuard CLI.",
   "author": {
     "name": "Archwise Solutions UG (haftungsbeschränkt)",
